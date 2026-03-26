@@ -1,0 +1,47 @@
+<div
+  class="text-content"
+  appAnnotatableContent
+  appAnnotationTooltip
+  [content]="content()"
+  [annotations]="annotations()"
+  [editable]="editable()"
+  [tooltipText]="tooltipText()"
+  [tooltipVisible]="tooltipVisible()"
+  [tooltipX]="tooltipX()"
+  [tooltipY]="tooltipY()"
+  (contentChange)="onContentChange($event)"
+  (selectionChange)="onSelectionChange($event)"
+  (annotationHover)="onAnnotationHover($event)"
+  (annotationClick)="onAnnotationClick($event)"
+  (annotationSync)="onAnnotationSync($event)"
+></div>
+
+@if (annotations().length > 0) {
+  <div class="annotations-sidebar">
+    <h3>Аннотации ({{ annotations().length }})</h3>
+    @for (annotation of annotations(); track annotation.id) {
+      <div class="annotation-card" [style.border-left-color]="annotation.color">
+        <p class="ann-text">
+          "{{ content().slice(annotation.startOffset, annotation.endOffset) }}"
+        </p>
+        <p class="ann-note">{{ annotation.note }}</p>
+        <app-button size="small" variant="link" (clicked)="onRemoveAnnotation(annotation.id)"
+          >Удалить</app-button
+        >
+      </div>
+    }
+  </div>
+}
+
+<app-annotation-toolbar
+  #toolbar
+  [visible]="showToolbar()"
+  [positionX]="toolbarX()"
+  [positionY]="toolbarY()"
+  [below]="toolbarBelow()"
+  [colors]="colors"
+  (addAnnotation)="onAddAnnotation($event)"
+  (updateAnnotation)="onUpdateAnnotation($event)"
+  (deleteAnnotation)="onDeleteAnnotation()"
+  (cancel)="onCancelAnnotation()"
+/>

@@ -1,0 +1,22 @@
+@if (label()) {
+  <label [attr.for]="fieldId()">{{ label() }}</label>
+}
+@if (multiline()) {
+  <textarea
+    [id]="fieldId()"
+    [placeholder]="placeholder()"
+    [rows]="rows()"
+    [value]="value()"
+    (input)="onInput($event)"
+    (blur)="onTouched()"
+  ></textarea>
+} @else {
+  <input
+    [id]="fieldId()"
+    type="text"
+    [placeholder]="placeholder()"
+    [value]="value()"
+    (input)="onInput($event)"
+    (blur)="onTouched()"
+  />
+}

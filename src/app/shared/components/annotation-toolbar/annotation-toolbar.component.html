@@ -1,0 +1,57 @@
+@if (visible()) {
+  <div
+    class="floating-toolbar"
+    [class.below]="below()"
+    [style.left.px]="positionX()"
+    [style.top.px]="positionY()"
+    (mouseup)="$event.stopPropagation()"
+  >
+    <div class="toolbar-header">
+      <div class="color-picker">
+        @for (color of colors(); track color) {
+          <button
+            type="button"
+            class="color-swatch"
+            [style.background]="color"
+            [class.selected]="selectedColor() === color"
+            (mousedown)="$event.preventDefault()"
+            (click)="selectColor(color)"
+          ></button>
+        }
+      </div>
+    </div>
+
+    <app-text-field
+      #noteField
+      [multiline]="true"
+      [rows]="2"
+      [placeholder]="mode() === 'create' ? 'Введите примечание...' : 'Измените примечание...'"
+      [value]="noteText()"
+      (valueChange)="onNoteChange($event)"
+    />
+
+    <div class="toolbar-actions">
+      @if (mode() === 'edit') {
+        <app-button size="small" variant="danger" (clicked)="onDelete()">Удалить</app-button>
+      }
+      <app-button size="small" (clicked)="onCancel()">Отмена</app-button>
+      @if (mode() === 'create') {
+        <app-button
+          size="small"
+          variant="primary"
+          (clicked)="onAdd()"
+          [disabled]="!noteText().trim()"
+          >Добавить</app-button
+        >
+      } @else {
+        <app-button
+          size="small"
+          variant="primary"
+          (clicked)="onUpdate()"
+          [disabled]="!noteText().trim()"
+          >Сохранить</app-button
+        >
+      }
+    </div>
+  </div>
+}

@@ -1,0 +1,23 @@
+@if (isLoading()) {
+  <p class="status-message">Загрузка...</p>
+} @else {
+  @if (article(); as article) {
+    <div class="viewer">
+      <div class="header">
+        <app-button (clicked)="goBack()">Назад</app-button>
+        <h1>{{ article.title }}</h1>
+        <app-button variant="primary" (clicked)="onEdit()">Редактировать</app-button>
+      </div>
+
+      @if (error()) {
+        <p class="error-message">{{ error() }}</p>
+      }
+
+      <app-annotatable-text
+        [articleId]="article.id"
+        [content]="article.content"
+        (error)="onAnnotationError($event)"
+      />
+    </div>
+  }
+}

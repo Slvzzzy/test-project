@@ -1,0 +1,43 @@
+@use '../../shared/styles/colors' as *;
+@use '../../shared/styles/mixins' as *;
+
+.editor {
+  @include page-container;
+
+  h1 {
+    margin-bottom: 24px;
+  }
+}
+
+.content-label {
+  display: block;
+  font-weight: 600;
+  margin-bottom: 6px;
+  font-size: 0.9rem;
+  color: $color-text-secondary;
+}
+
+.content-hint {
+  margin: 0 0 10px;
+  font-size: 0.8rem;
+  color: $color-text-hint;
+}
+
+.spacer {
+  height: 20px;
+}
+
+.actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 12px;
+  margin-top: 24px;
+}
+
+.status-message {
+  @include status-message;
+}
+
+.error-message {
+  @include error-message;
+}

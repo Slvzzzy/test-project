@@ -1,0 +1,74 @@
+@use '../../styles/colors' as *;
+
+:host {
+  display: grid;
+  grid-template-columns: 1fr 300px;
+  gap: 24px;
+}
+
+.text-content {
+  line-height: 1.8;
+  font-size: 1.05rem;
+  white-space: pre-wrap;
+  word-break: break-word;
+  user-select: text;
+  padding: 20px;
+  background: $color-white;
+  border: 1px solid $color-border-light;
+  border-radius: 8px;
+  min-height: 200px;
+  max-height: 70vh;
+  overflow-y: auto;
+  outline: none;
+  transition: border-color 0.15s;
+
+  &[contenteditable='true'] {
+    cursor: text;
+
+    &:focus {
+      border-color: $color-primary;
+    }
+  }
+}
+
+:host ::ng-deep .annotated-text {
+  cursor: pointer;
+  border-radius: 2px;
+  transition: background-color 0.15s;
+  padding-bottom: 1px;
+}
+
+.annotations-sidebar {
+  max-height: 300px;
+  overflow-y: auto;
+
+  h3 {
+    margin: 0 0 12px;
+    font-size: 0.95rem;
+    color: $color-text-secondary;
+  }
+}
+
+.annotation-card {
+  background: $color-white;
+  border: 1px solid $color-border-light;
+  border-left: 4px solid;
+  border-radius: 6px;
+  padding: 10px 12px;
+  margin-bottom: 10px;
+  font-size: 0.85rem;
+
+  .ann-text {
+    margin: 0 0 6px;
+    color: $color-text-muted;
+    font-style: italic;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .ann-note {
+    margin: 0 0 8px;
+    color: $color-text-dark;
+  }
+}

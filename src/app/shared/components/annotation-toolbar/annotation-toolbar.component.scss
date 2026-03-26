@@ -1,0 +1,73 @@
+@use '../../styles/colors' as *;
+
+.floating-toolbar {
+  position: fixed;
+  transform: translateX(-50%) translateY(-100%);
+  background: $color-white;
+  border: 1px solid $color-border;
+  border-radius: 10px;
+  padding: 12px 14px;
+  box-shadow: $shadow-toolbar;
+  z-index: 1000;
+  min-width: 280px;
+  max-width: 360px;
+
+  &::after {
+    content: '';
+    position: absolute;
+    top: 100%;
+    left: 50%;
+    transform: translateX(-50%);
+    border: 8px solid transparent;
+    border-top-color: $color-white;
+    filter: $shadow-arrow;
+  }
+
+  &.below {
+    transform: translateX(-50%) translateY(0);
+
+    &::after {
+      top: auto;
+      bottom: 100%;
+      border-top-color: transparent;
+      border-bottom-color: $color-white;
+      filter: $shadow-arrow-up;
+    }
+  }
+
+  .toolbar-header {
+    margin-bottom: 10px;
+  }
+}
+
+.color-picker {
+  display: flex;
+  gap: 6px;
+}
+
+.color-swatch {
+  width: 24px;
+  height: 24px;
+  border-radius: 50%;
+  border: 2px solid transparent;
+  cursor: pointer;
+  transition:
+    border-color 0.15s,
+    transform 0.1s;
+
+  &.selected {
+    border-color: $color-text-dark;
+    transform: scale(1.2);
+  }
+
+  &:hover {
+    transform: scale(1.1);
+  }
+}
+
+.toolbar-actions {
+  display: flex;
+  justify-content: flex-end;
+  gap: 8px;
+  margin-top: 10px;
+}

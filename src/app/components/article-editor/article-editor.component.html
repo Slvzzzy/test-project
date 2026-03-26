@@ -1,0 +1,43 @@
+@if (isLoading()) {
+  <p class="status-message">Загрузка...</p>
+} @else {
+  <div class="editor">
+    <h1>{{ isEdit() ? 'Редактирование статьи' : 'Новая статья' }}</h1>
+
+    @if (error()) {
+      <p class="error-message">{{ error() }}</p>
+    }
+
+    <form [formGroup]="form" (ngSubmit)="onSave()">
+      <app-text-field
+        label="Заголовок"
+        fieldId="title"
+        placeholder="Введите заголовок"
+        formControlName="title"
+      />
+
+      <div class="spacer"></div>
+
+      <label class="content-label">Текст статьи</label>
+      <p class="content-hint">Выделите текст, чтобы добавить аннотацию</p>
+      <app-annotatable-text
+        [articleId]="articleId()"
+        [content]="content()"
+        [editable]="true"
+        (contentChange)="onContentChange($event)"
+        (error)="onAnnotationError($event)"
+      />
+
+      <div class="actions">
+        <app-button (clicked)="onCancel()">Отмена</app-button>
+        <app-button
+          variant="primary"
+          [disabled]="form.invalid || !content().trim() || isSaving()"
+          (clicked)="onSave()"
+        >
+          {{ isSaving() ? 'Сохранение...' : isEdit() ? 'Сохранить' : 'Создать' }}
+        </app-button>
+      </div>
+    </form>
+  </div>
+}

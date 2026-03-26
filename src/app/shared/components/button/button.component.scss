@@ -1,0 +1,66 @@
+@use '../../styles/colors' as *;
+
+button {
+  display: inline-flex;
+  align-items: center;
+  padding: 8px 18px;
+  border: 1px solid $color-border;
+  border-radius: 6px;
+  background: $color-white;
+  color: $color-text-dark;
+  font-size: 0.9rem;
+  font-family: inherit;
+  cursor: pointer;
+  transition:
+    background 0.15s,
+    border-color 0.15s;
+
+  &:hover:not(:disabled) {
+    background: $color-bg-hover;
+    border-color: $color-border-button-hover;
+  }
+
+  &:disabled {
+    opacity: 0.5;
+    cursor: not-allowed;
+  }
+
+  &.primary {
+    background: $color-primary;
+    color: $color-white;
+    border-color: $color-primary;
+
+    &:hover:not(:disabled) {
+      background: $color-primary-hover;
+      border-color: $color-primary-hover;
+    }
+  }
+
+  &.danger {
+    color: $color-danger;
+    border-color: $color-danger-border;
+
+    &:hover:not(:disabled) {
+      background: $color-danger-bg;
+      border-color: $color-danger;
+    }
+  }
+
+  &.small {
+    padding: 5px 12px;
+    font-size: 0.82rem;
+  }
+
+  &.link {
+    background: none;
+    border: none;
+    color: $color-danger;
+    padding: 0;
+    font-size: 0.8rem;
+
+    &:hover:not(:disabled) {
+      background: none;
+      text-decoration: underline;
+    }
+  }
+}
